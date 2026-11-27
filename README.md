@@ -4,14 +4,26 @@ Minimal Xcursor themes available in three tonal variants: **Cold**, **Neutral** 
 
 ## Preview
 
-| Variant | Edition | Default | Link | Text | Progress | Copy | Help | Unavailable |
-| --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Cold | Original | ![Default](assets/cursors/cold-original-default.svg) | ![Link](assets/cursors/cold-original-pointer.svg) | ![Text](assets/cursors/cold-original-text.svg) | ![Progress](assets/cursors/cold-original-progress.svg) | ![Copy](assets/cursors/cold-original-copy.svg) | ![Help](assets/cursors/cold-original-help.svg) | ![Unavailable](assets/cursors/cold-original-not-allowed.svg) |
-| Cold | Semantic | ![Default](assets/cursors/cold-original-default.svg) | ![Link](assets/cursors/cold-original-pointer.svg) | ![Text](assets/cursors/cold-original-text.svg) | ![Progress](assets/cursors/cold-original-progress.svg) | ![Copy](assets/cursors/cold-semantic-copy.svg) | ![Help](assets/cursors/cold-original-help.svg) | ![Unavailable](assets/cursors/cold-semantic-not-allowed.svg) |
-| Neutral | Original | ![Default](assets/cursors/neutral-original-default.svg) | ![Link](assets/cursors/neutral-original-pointer.svg) | ![Text](assets/cursors/neutral-original-text.svg) | ![Progress](assets/cursors/neutral-original-progress.svg) | ![Copy](assets/cursors/neutral-original-copy.svg) | ![Help](assets/cursors/neutral-original-help.svg) | ![Unavailable](assets/cursors/neutral-original-not-allowed.svg) |
-| Neutral | Semantic | ![Default](assets/cursors/neutral-original-default.svg) | ![Link](assets/cursors/neutral-original-pointer.svg) | ![Text](assets/cursors/neutral-original-text.svg) | ![Progress](assets/cursors/neutral-original-progress.svg) | ![Copy](assets/cursors/neutral-semantic-copy.svg) | ![Help](assets/cursors/neutral-original-help.svg) | ![Unavailable](assets/cursors/neutral-semantic-not-allowed.svg) |
-| Warm | Original | ![Default](assets/cursors/warm-original-default.svg) | ![Link](assets/cursors/warm-original-pointer.svg) | ![Text](assets/cursors/warm-original-text.svg) | ![Progress](assets/cursors/warm-original-progress.svg) | ![Copy](assets/cursors/warm-original-copy.svg) | ![Help](assets/cursors/warm-original-help.svg) | ![Unavailable](assets/cursors/warm-original-not-allowed.svg) |
-| Warm | Semantic | ![Default](assets/cursors/warm-original-default.svg) | ![Link](assets/cursors/warm-original-pointer.svg) | ![Text](assets/cursors/warm-original-text.svg) | ![Progress](assets/cursors/warm-original-progress.svg) | ![Copy](assets/cursors/warm-semantic-copy.svg) | ![Help](assets/cursors/warm-original-help.svg) | ![Unavailable](assets/cursors/warm-semantic-not-allowed.svg) |
+### Cold
+
+| Edition | Default | Link | Text | Progress | Copy | Help | Unavailable |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Original | ![Default](assets/cursors/cold-original-default.svg) | ![Link](assets/cursors/cold-original-pointer.svg) | ![Text](assets/cursors/cold-original-text.svg) | ![Progress](assets/cursors/cold-original-progress.svg) | ![Copy](assets/cursors/cold-original-copy.svg) | ![Help](assets/cursors/cold-original-help.svg) | ![Unavailable](assets/cursors/cold-original-not-allowed.svg) |
+| Semantic | ![Default](assets/cursors/cold-original-default.svg) | ![Link](assets/cursors/cold-original-pointer.svg) | ![Text](assets/cursors/cold-original-text.svg) | ![Progress](assets/cursors/cold-original-progress.svg) | ![Copy](assets/cursors/cold-semantic-copy.svg) | ![Help](assets/cursors/cold-original-help.svg) | ![Unavailable](assets/cursors/cold-semantic-not-allowed.svg) |
+
+### Neutral
+
+| Edition | Default | Link | Text | Progress | Copy | Help | Unavailable |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Original | ![Default](assets/cursors/neutral-original-default.svg) | ![Link](assets/cursors/neutral-original-pointer.svg) | ![Text](assets/cursors/neutral-original-text.svg) | ![Progress](assets/cursors/neutral-original-progress.svg) | ![Copy](assets/cursors/neutral-original-copy.svg) | ![Help](assets/cursors/neutral-original-help.svg) | ![Unavailable](assets/cursors/neutral-original-not-allowed.svg) |
+| Semantic | ![Default](assets/cursors/neutral-original-default.svg) | ![Link](assets/cursors/neutral-original-pointer.svg) | ![Text](assets/cursors/neutral-original-text.svg) | ![Progress](assets/cursors/neutral-original-progress.svg) | ![Copy](assets/cursors/neutral-semantic-copy.svg) | ![Help](assets/cursors/neutral-original-help.svg) | ![Unavailable](assets/cursors/neutral-semantic-not-allowed.svg) |
+
+### Warm
+
+| Edition | Default | Link | Text | Progress | Copy | Help | Unavailable |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Original | ![Default](assets/cursors/warm-original-default.svg) | ![Link](assets/cursors/warm-original-pointer.svg) | ![Text](assets/cursors/warm-original-text.svg) | ![Progress](assets/cursors/warm-original-progress.svg) | ![Copy](assets/cursors/warm-original-copy.svg) | ![Help](assets/cursors/warm-original-help.svg) | ![Unavailable](assets/cursors/warm-original-not-allowed.svg) |
+| Semantic | ![Default](assets/cursors/warm-original-default.svg) | ![Link](assets/cursors/warm-original-pointer.svg) | ![Text](assets/cursors/warm-original-text.svg) | ![Progress](assets/cursors/warm-original-progress.svg) | ![Copy](assets/cursors/warm-semantic-copy.svg) | ![Help](assets/cursors/warm-original-help.svg) | ![Unavailable](assets/cursors/warm-semantic-not-allowed.svg) |
 
 ## Editions
 
@@ -39,17 +51,33 @@ git clone https://github.com/edwardzerov2/monoyou-cursors.git
 cd monoyou-cursors
 ```
 
-Install your preferred theme:
+Install or update all themes:
 
 ```sh
-icon_dir="${XDG_DATA_HOME:-$HOME/.local/share}/icons"
-mkdir -p "$icon_dir"
-cp -a cursor-themes/MonoYou-Cursors-Cold "$icon_dir/"
+bash setup.sh install
 ```
 
-Replace `Cold` with `Neutral` or `Warm` for other variants. Append `-Semantic` for the Semantic edition.
+Uninstall all themes:
 
-Select the installed theme in your desktop's cursor settings.
+```sh
+bash setup.sh uninstall
+```
+
+To manage specific themes, use:
+
+```sh
+bash setup.sh [action] [variant] [edition]
+```
+
+| Argument | Available values | Default |
+|---|---|---|
+| `action` | `install`, `uninstall` | — |
+| `variant` | `Cold`, `Neutral`, `Warm`, `All` | `All` |
+| `edition` | `Original`, `Semantic`, `All` | `All` |
+
+Themes are installed in `${XDG_DATA_HOME:-$HOME/.local/share}/icons`.
+
+Select your preferred cursor theme in your desktop environment settings.
 
 ## Credits & License
 
