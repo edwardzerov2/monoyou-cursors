@@ -1,25 +1,27 @@
 # MonoYou Cursors
 
-Xcursor themes in Cold, Neutral and Warm. Each variant comes with monochromatic
-badges by default and a **[Semantic]** edition with colored drag-and-drop badges.
+A minimal Xcursor theme available in three tonal variants: **Cold**, **Neutral** and **Warm**.
 
-![MonoYou Cursors in Cold, Neutral and Warm](preview.svg)
+## Editions
+
+- **Original** — Monochromatic badges.
+- **Semantic** — Subtle, color-coded badges.
+
+Both editions are available in all three tonal variants.
 
 ## Installation
 
 ```sh
-icon_dir="${XDG_DATA_HOME:-$HOME/.local/share}/icons"
-mkdir -p "$icon_dir"
-cp -a cursor-themes/MonoYou-Cursors-Cold "$icon_dir/"
+mkdir -p ~/.local/share/icons
+cp -a cursor-themes/MonoYou-Cursors-Cold ~/.local/share/icons/
 ```
 
-Replace `Cold` with `Neutral` or `Warm` to install another variant.
-Append `-Semantic` to install the edition with colored badges. For example,
-use `cursor-themes/MonoYou-Cursors-Cold-Semantic` for Cold [Semantic].
+Replace `Cold` with `Neutral` or `Warm` for other variants. Append `-Semantic` for the Semantic edition.
 
-Select the theme in your desktop's cursor settings.
+Select MonoYou in your desktop environment's cursor settings.
 
-## Credits
+## Credits & License
 
-Based on [Simp1e Adw Dark](https://gitlab.com/cursors/simp1e) and distributed
-under the [GNU General Public License version 3](cursor-themes/COPYING).
+Based on [Simp1e Adw Dark](https://gitlab.com/cursors/simp1e).
+
+Licensed under the [GNU GPL v3](cursor-themes/COPYING).
