@@ -110,20 +110,22 @@ def build_variant(output, mode, color):
     return theme
 
 
-def archive_mode(output, mode_dir):
+def archive_family(output, stage, color):
     with output.open("wb") as raw:
         with gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as gz:
             with tarfile.open(fileobj=gz, mode="w") as tar:
-                for p in sorted(mode_dir.rglob("*")):
-                    info = tar.gettarinfo(str(p), str(p.relative_to(mode_dir)))
-                    info.uid = info.gid = info.mtime = 0
-                    info.uname = info.gname = ""
-                    info.mode = 0o755 if p.is_dir() else 0o777 if p.is_symlink() else 0o644
-                    if p.is_file() and not p.is_symlink():
-                        with p.open("rb") as f:
-                            tar.addfile(info, f)
-                    else:
-                        tar.addfile(info)
+                for mode in MODES:
+                    root=stage/mode/name(mode,color)
+                    for path in [root, *sorted(root.rglob("*"))]:
+                        info=tar.gettarinfo(str(path),str(Path(root.name)/path.relative_to(root)))
+                        info.uid=info.gid=info.mtime=0
+                        info.uname=info.gname=""
+                        info.mode=0o755 if path.is_dir() else 0o777 if path.is_symlink() else 0o644
+                        if path.is_file() and not path.is_symlink():
+                            with path.open("rb") as f:
+                                tar.addfile(info,f)
+                        else:
+                            tar.addfile(info)
 
 
 def icon_dir():
@@ -186,8 +188,8 @@ def main():
     if a.uninstall:
         install(None,selected,True)
         return
-    if a.package and (a.theme!="all" or a.color!="all"):
-        p.error("--package requires all modes and families")
+    if a.package and a.theme!="all":
+        p.error("--package requires both Helius and Luna")
     dest=(a.directory or a.package)
     if dest:
         dest=dest.absolute()
@@ -206,8 +208,8 @@ def main():
             print(dest)
         else:
             dest.mkdir(parents=True,exist_ok=True)
-            for mode in MODES:
-                archive_mode(work/f"monoyou-cursors-{mode}.tar.gz",stage/mode)
+            for color in colors:
+                archive_family(work/f"monoyou-cursors-{color}.tar.gz",stage,color)
             for archive in sorted(work.glob("*.tar.gz")):
                 archive.replace(dest/archive.name)
             print(dest)

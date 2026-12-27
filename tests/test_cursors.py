@@ -70,15 +70,15 @@ class CursorTests(unittest.TestCase):
                 x.XcursorImagesDestroy(result)
 
     def test_archive_and_reproducibility(self):
-        for mode in build.MODES:
-            a=self.root/f"{mode}.tar.gz"
-            b=self.root/f"{mode}-2.tar.gz"
-            build.archive_mode(a,self.output/mode)
-            build.archive_mode(b,self.output/mode)
+        for color in build.COLORS:
+            a=self.root/f"{color}.tar.gz"
+            b=self.root/f"{color}-2.tar.gz"
+            build.archive_family(a,self.output,color)
+            build.archive_family(b,self.output,color)
             self.assertEqual(a.read_bytes(),b.read_bytes())
             with tarfile.open(a) as tar:
                 self.assertEqual({m.name.split("/")[0] for m in tar.getmembers()},
-                                 {build.name(mode,c) for c in build.COLORS})
+                                 {build.name(mode,color) for mode in build.MODES})
                 for m in tar.getmembers():
                     if m.issym():
                         self.assertEqual(Path(m.linkname).name,m.linkname)

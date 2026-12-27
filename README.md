@@ -42,7 +42,7 @@ python3 build.py --directory dist
 python3 build.py --package packages
 ```
 
-The directory build places the themes under `dist/helius/` and `dist/luna/`. Packaging produces `monoyou-cursors-helius.tar.gz` and `monoyou-cursors-luna.tar.gz`, each containing nine complete themes. GitHub Actions also builds the packages.
+The directory build places the themes under `dist/helius/` and `dist/luna/`. Packaging produces nine archives, one per color family (for example, `monoyou-cursors-cobalt.tar.gz`). Each archive contains both the Helius and Luna variants. Use `-c cobalt --package packages` to build a single pair. Manual extraction and managed installation are separate; do not extract themes over existing managed theme directories. GitHub Actions also builds the packages.
 
 ## Credits & License
 
