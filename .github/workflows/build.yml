@@ -1,0 +1,38 @@
+name: Build MonoYou Cursors
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out sources
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Validate shapes, frames, aliases and installation
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Build archives
+        if: github.event_name != 'pull_request'
+        run: |
+          python3 build.py --package dist
+          sha256sum dist/*.tar.gz
+      - name: Upload packages
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: monoyou-cursors-packages
+          path: dist/*.tar.gz
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14

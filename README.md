@@ -1,86 +1,51 @@
 # MonoYou Cursors
 
-Minimal Xcursor themes available in three tonal variants: **Cold**, **Neutral** and **Warm**.
+Monochromatic Xcursor themes, part of the [MonoYou ecosystem](https://edwardzerov2.github.io/monoyou-colors/#apps).
 
-## Preview
+**Helius** and **Luna** each contain nine color families: Amber, Amethyst, Cobalt, Copper, Crimson, Lagoon, Pine, Rose and Slate.
 
-### Cold
-
-| Edition | Default | Link | Text | Progress | Copy | Help | Unavailable |
-| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Original | ![Default](assets/cursors/cold-original-default.svg) | ![Link](assets/cursors/cold-original-pointer.svg) | ![Text](assets/cursors/cold-original-text.svg) | ![Progress](assets/cursors/cold-original-progress.svg) | ![Copy](assets/cursors/cold-original-copy.svg) | ![Help](assets/cursors/cold-original-help.svg) | ![Unavailable](assets/cursors/cold-original-not-allowed.svg) |
-| Semantic | ![Default](assets/cursors/cold-original-default.svg) | ![Link](assets/cursors/cold-original-pointer.svg) | ![Text](assets/cursors/cold-original-text.svg) | ![Progress](assets/cursors/cold-original-progress.svg) | ![Copy](assets/cursors/cold-semantic-copy.svg) | ![Help](assets/cursors/cold-original-help.svg) | ![Unavailable](assets/cursors/cold-semantic-not-allowed.svg) |
-
-### Neutral
-
-| Edition | Default | Link | Text | Progress | Copy | Help | Unavailable |
-| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Original | ![Default](assets/cursors/neutral-original-default.svg) | ![Link](assets/cursors/neutral-original-pointer.svg) | ![Text](assets/cursors/neutral-original-text.svg) | ![Progress](assets/cursors/neutral-original-progress.svg) | ![Copy](assets/cursors/neutral-original-copy.svg) | ![Help](assets/cursors/neutral-original-help.svg) | ![Unavailable](assets/cursors/neutral-original-not-allowed.svg) |
-| Semantic | ![Default](assets/cursors/neutral-original-default.svg) | ![Link](assets/cursors/neutral-original-pointer.svg) | ![Text](assets/cursors/neutral-original-text.svg) | ![Progress](assets/cursors/neutral-original-progress.svg) | ![Copy](assets/cursors/neutral-semantic-copy.svg) | ![Help](assets/cursors/neutral-original-help.svg) | ![Unavailable](assets/cursors/neutral-semantic-not-allowed.svg) |
-
-### Warm
-
-| Edition | Default | Link | Text | Progress | Copy | Help | Unavailable |
-| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Original | ![Default](assets/cursors/warm-original-default.svg) | ![Link](assets/cursors/warm-original-pointer.svg) | ![Text](assets/cursors/warm-original-text.svg) | ![Progress](assets/cursors/warm-original-progress.svg) | ![Copy](assets/cursors/warm-original-copy.svg) | ![Help](assets/cursors/warm-original-help.svg) | ![Unavailable](assets/cursors/warm-original-not-allowed.svg) |
-| Semantic | ![Default](assets/cursors/warm-original-default.svg) | ![Link](assets/cursors/warm-original-pointer.svg) | ![Text](assets/cursors/warm-original-text.svg) | ![Progress](assets/cursors/warm-original-progress.svg) | ![Copy](assets/cursors/warm-semantic-copy.svg) | ![Help](assets/cursors/warm-original-help.svg) | ![Unavailable](assets/cursors/warm-semantic-not-allowed.svg) |
-
-## Editions
-
-- **Original** — Monochromatic badges.
-- **Semantic** — Subtle, color-coded badges.
-
-Both editions are available in all three tonal variants.
+The cursor body uses `base`, outlines use `overlay2`, and badges use `subtext`. All sizes, hotspots, frames, shadows and cursor aliases are preserved from the original monochromatic design.
 
 ## Installation
 
-### Automatic
+### From source
 
-Run the interactive installer:
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/edwardzerov2/monoyou-cursors/main/install.sh | bash
-```
-
-### Manual
-
-Clone the repository:
-
-```sh
+```bash
 git clone https://github.com/edwardzerov2/monoyou-cursors.git
 cd monoyou-cursors
+bash setup.sh
 ```
 
-Install or update all themes:
+Install a selected theme or just one mode:
 
-```sh
-bash setup.sh install
+```bash
+bash setup.sh -t luna -c cobalt
+bash setup.sh -t helius -c all
 ```
 
-Uninstall all themes:
+Uninstall a theme managed by the installer:
 
-```sh
-bash setup.sh uninstall
+```bash
+bash setup.sh uninstall -t luna -c cobalt
 ```
 
-To manage specific themes, use:
+The default is all 18 themes. Themes install under `${XDG_DATA_HOME:-$HOME/.local/share}/icons`. Select your preferred theme in your desktop cursor settings.
 
-```sh
-bash setup.sh [action] [variant] [edition]
+The previous Cold, Neutral and Warm themes remain in Git history; the new installer does not remove existing legacy installations.
+
+## Build
+
+Python 3 is the only build dependency. The generator uses the shared Xcursor source and the palette definitions in `palettes/`.
+
+```bash
+python3 build.py --directory dist
+python3 build.py --package packages
 ```
 
-| Argument | Available values | Default |
-|---|---|---|
-| `action` | `install`, `uninstall` | — |
-| `variant` | `Cold`, `Neutral`, `Warm`, `All` | `All` |
-| `edition` | `Original`, `Semantic`, `All` | `All` |
-
-Themes are installed in `${XDG_DATA_HOME:-$HOME/.local/share}/icons`.
-
-Select your preferred cursor theme in your desktop environment settings.
+The directory build places the themes under `dist/helius/` and `dist/luna/`. Packaging produces `monoyou-cursors-helius.tar.gz` and `monoyou-cursors-luna.tar.gz`, each containing nine complete themes. GitHub Actions also builds the packages.
 
 ## Credits & License
 
 Based on [Simp1e Adw Dark](https://gitlab.com/cursors/simp1e).
 
-Licensed under the [GNU GPL v3](cursor-themes/COPYING).
+Licensed under the [GNU GPL v3](src/COPYING).
